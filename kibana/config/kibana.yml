@@ -1,0 +1,26 @@
+# Identità del server Kibana
+server.name: ${ELASTIC_CLUSTER_NAME}-kibana
+server.host: "0.0.0.0"
+server.port: 5601
+
+# URL esterno (quello che userai dietro reverse proxy / Portainer / DNS)
+# es: https://kibana.bitargs.it
+# server.publicBaseUrl: "https://kibana.bitargs.it"
+
+# Connessione a Elasticsearch (interno al docker network)
+elasticsearch.hosts: ["http://elasticsearch:9200"]
+
+# Autenticazione verso Elasticsearch
+elasticsearch.username: "elastic"
+elasticsearch.password: "${ELASTIC_PASSWORD}"
+
+# Sicurezza Kibana (usa le feature xpack)
+xpack.security.enabled: true
+
+# (Opzionale, da attivare quando abiliti TLS)
+# server.ssl.enabled: true
+# server.ssl.certificate: /usr/share/kibana/config/certs/kibana.crt
+# server.ssl.key: /usr/share/kibana/config/certs/kibana.key
+
+# Localizzazione
+i18n.locale: "en"

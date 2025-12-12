@@ -1,0 +1,28 @@
+# Identità del cluster
+cluster.name: ${ELASTIC_CLUSTER_NAME:bitargs-elk}
+node.name: ${ES_NODE_NAME:es01}
+
+# Percorsi dati/log
+path.data: /usr/share/elasticsearch/data
+path.logs: /usr/share/elasticsearch/logs
+
+# Rete
+network.host: ${ES_NETWORK_HOST:0.0.0.0}
+http.port: 9200
+
+# Single node (da togliere quando passi a 3+ nodi)
+discovery.type: single-node
+
+# Sicurezza (Basic license, gratis)
+xpack.security.enabled: true
+xpack.security.transport.ssl.enabled: true
+xpack.security.transport.ssl.verification_mode: certificate
+
+# Memory lock (migliora performance)
+bootstrap.memory_lock: true
+
+# Disk watermark (monitora spazio)
+cluster.routing.allocation.disk.threshold_enabled: true
+cluster.routing.allocation.disk.watermark.low: 85%
+cluster.routing.allocation.disk.watermark.high: 90%
+cluster.routing.allocation.disk.watermark.flood_stage: 95%
